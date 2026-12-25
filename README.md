@@ -2,7 +2,7 @@
 
 言库·轻舟（包名 `言舟`，仓库 `yanxu-sqlite`）是建立在 `言库` 1.x 协议上的生产级 SQLite 驱动。默认后端是随包发布的 ABI v2 原生扩展，直接在进程内使用固定版本 SQLite；系统 `sqlite3` CLI 仅作为显式兼容后端保留。
 
-当前稳定版本为 1.0.0。
+当前稳定版本为 1.1.0。
 
 ## 主要能力
 
@@ -30,7 +30,7 @@ yanbao add sqlite --package 言舟 --version "^1.0"
 
 ```toml
 [依赖]
-言舟 = { git = "https://github.com/yanxulang/yanxu-sqlite.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言舟 = { git = "https://github.com/yanxulang/yanxu-sqlite.git", 修订 = "v1.1.0", 版 = "^1.0" }
 
 [权限]
 文件 = ["."]
