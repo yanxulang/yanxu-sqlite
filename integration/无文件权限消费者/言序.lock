@@ -1,10 +1,10 @@
 lock_version = 2
-manifest_checksum = "d762b0dbbbd6b053e1456ccfc46aeb4b79e304293ad0ae9966a09183afe9a4c4"
-target = "aarch64-apple-darwin"
-generator = "1.1.12"
+manifest_checksum = "0ad639bff68eda4dd054aa0b329e16223a7d68f5896bba50b28227f7652df79f"
+target = "x86_64-unknown-linux-gnu"
+generator = "1.2.1"
 
 [root_dependencies]
-"言舟" = "言舟@1.0.0#e526f172db95-e27112eda4e36559"
+"言舟" = "言舟@1.0.0#e526f172db95-06917f3f9f1dd33f"
 
 [root_dev_dependencies]
 
@@ -16,7 +16,7 @@ source = "git:https://github.com/yanxulang/yanxu-db.git"
 revision = "620e15c68350f4122cf42e4f7ea16da0c23891ef"
 checksum = "66de54972fc3e5211ca1704c589d46ab66c251781c20d11ad1710a9ec68309fd"
 entry = "src/言库.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.11"
 
 [package.dependencies]
@@ -35,7 +35,7 @@ source = "git:https://github.com/yanxulang/yanxu-log.git"
 revision = "6922c55e52b6c18f0c676519f022bc980905b9a6"
 checksum = "c54abeddd65b8ba4c3ffe45e3715683d5a3939390344d02c37f7e6fa88dae73e"
 entry = "src/言录.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -52,7 +52,7 @@ source = "git:https://github.com/yanxulang/yanju.git"
 revision = "8d5c206982325ae8ff9a258c87368f308bcd393a"
 checksum = "def74ca3b32fd5040bccce9ecd79fb139ce290a4e65a1def1f8b8deb3ae4732d"
 entry = "src/言据.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -68,7 +68,7 @@ source = "git:https://github.com/yanxulang/yanxu-datetime.git"
 revision = "5e6322bd3ba9301c1db6fe12978fe3fab8bea535"
 checksum = "79cfd198d3944422c4cd058533d29daaa35b5cc6778055205f97e3cd6ebe695f"
 entry = "src/言时.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -77,14 +77,14 @@ minimum_yanxu = ">=1.1.6"
 "默认" = "src/言时.yx"
 
 [[package]]
-id = "言舟@1.0.0#e526f172db95-e27112eda4e36559"
+id = "言舟@1.0.0#e526f172db95-06917f3f9f1dd33f"
 name = "言舟"
 version = "1.0.0"
 source = "path:../.."
-checksum = "e27112eda4e36559fca3bd92b427c27f5464ba199be044d368ecf43f9df7f8e6"
+checksum = "06917f3f9f1dd33f7f29ee937fdcb0466ee670055509c936b27c8eec350810f9"
 entry = "src/言舟.yx"
-target = "aarch64-apple-darwin"
-minimum_yanxu = ">=1.1.12"
+target = "x86_64-unknown-linux-gnu"
+minimum_yanxu = ">=1.2.1"
 
 [package.dependencies]
 "言库" = "言库@1.0.0#52875d5e81f8-66de54972fc3e521"
@@ -94,7 +94,7 @@ minimum_yanxu = ">=1.1.12"
 
 [package.native]
 abi = 2
-target = "aarch64-apple-darwin"
-path = "dist/aarch64-apple-darwin/libyanxu_sqlite_native.dylib"
-checksum = "91395150e533d4b636a18aae79df624c03c333a9498abf721738d39751ff0aba"
-size = 2375232
+target = "x86_64-unknown-linux-gnu"
+path = "dist/x86_64-unknown-linux-gnu/libyanxu_sqlite_native.so"
+checksum = "6a6efc04c1d25ed222bfeeda36543104a1b1128867068c5d92745777aa6e4446"
+size = 2206320

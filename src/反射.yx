@@ -1,0 +1,61 @@
+引「标准:文字」为 文字；
+
+法 缺失表结构（名称：文）：典 则
+    归 {「存在」：假，「模式」：空，「名称」：名称，「种类」：空，「列数」：0，「无行号」：假，「严格」：假，「SQL」：空，「列」：【】，「索引」：【】，「外键」：【】}；
+终
+
+公 法 兼容表清单（连接）：列 则
+    定 SQL：文 为 「SELECT schema, name, type, ncol, wr, strict FROM pragma_table_list WHERE schema IN ('main', 'temp') AND name NOT GLOB 'sqlite_*' ORDER BY schema, name」；
+    定 原行：列 为 连接.查询（SQL，【】）.全部（）；
+    令 结果：列 为 【】；
+    逐 行：典 于 原行 则
+        追加（结果，{「模式」：行【「schema」】，「名称」：行【「name」】，「种类」：行【「type」】，「列数」：行【「ncol」】，「无行号」：（行【「wr」】 不等于 0），「严格」：（行【「strict」】 不等于 0）}）；
+    终
+    归 结果；
+终
+
+公 法 兼容表结构（连接，名称：文）：典 则
+    若 （（文字.修剪（名称） 等于 「」） 或 （长度（名称） 大于 512）） 则
+        抛 「YANZHOU_SCHEMA_TABLE：SQLite 表名不可为空或超过 512 字符」；
+    终
+    定 表SQL：文 为 「SELECT schema, type, ncol, wr, strict FROM pragma_table_list WHERE name = ? AND schema IN ('main', 'temp') ORDER BY CASE schema WHEN 'temp' THEN 0 ELSE 1 END LIMIT 1」；
+    定 表行：列 为 连接.查询（表SQL，【名称】）.全部（）；
+    若 （长度（表行） 等于 0） 则
+        归 缺失表结构（名称）；
+    终
+    定 表：典 为 表行【0】；
+    令 目录SQL：文 为 「SELECT sql FROM main.sqlite_schema WHERE name = ? AND type IN ('table', 'view')」；
+    若 （表【「schema」】 等于 「temp」） 则
+        置 目录SQL 为 「SELECT sql FROM sqlite_temp_schema WHERE name = ? AND type IN ('table', 'view')」；
+    终
+    令 创建SQL 为 空；
+    定 目录行：列 为 连接.查询（目录SQL，【名称】）.全部（）；
+    若 （长度（目录行） 大于 0） 则
+        置 创建SQL 为 目录行【0】【「sql」】；
+    终
+    定 列SQL：文 为 「SELECT cid, name, type, "notnull" AS notnull_value, dflt_value, pk, hidden FROM pragma_table_xinfo(?) ORDER BY cid」；
+    定 原列：列 为 连接.查询（列SQL，【名称】）.全部（）；
+    令 各列：列 为 【】；
+    逐 列值：典 于 原列 则
+        追加（各列，{「序号」：列值【「cid」】，「名称」：列值【「name」】，「声明类型」：列值【「type」】，「不可空」：（列值【「notnull_value」】 不等于 0），「默认值」：列值【「dflt_value」】，「主键序位」：列值【「pk」】，「隐藏」：列值【「hidden」】}）；
+    终
+    定 索引SQL：文 为 「SELECT seq, name, "unique" AS unique_value, origin, partial FROM pragma_index_list(?) ORDER BY seq」；
+    定 原索引：列 为 连接.查询（索引SQL，【名称】）.全部（）；
+    令 各索引：列 为 【】；
+    逐 索引值：典 于 原索引 则
+        定 索引列SQL：文 为 「SELECT seqno, cid, name, "desc" AS desc_value, coll, "key" AS key_value FROM pragma_index_xinfo(?) ORDER BY seqno」；
+        定 原索引列：列 为 连接.查询（索引列SQL，【索引值【「name」】】）.全部（）；
+        令 各索引列：列 为 【】；
+        逐 索引列值：典 于 原索引列 则
+            追加（各索引列，{「序号」：索引列值【「seqno」】，「表列序号」：索引列值【「cid」】，「名称」：索引列值【「name」】，「降序」：（索引列值【「desc_value」】 不等于 0），「排序规则」：索引列值【「coll」】，「键列」：（索引列值【「key_value」】 不等于 0）}）；
+        终
+        追加（各索引，{「序号」：索引值【「seq」】，「名称」：索引值【「name」】，「唯一」：（索引值【「unique_value」】 不等于 0），「来源」：索引值【「origin」】，「部分」：（索引值【「partial」】 不等于 0），「列」：各索引列}）；
+    终
+    定 外键SQL：文 为 「SELECT id, seq, "table" AS target_table, "from" AS source_column, "to" AS target_column, on_update, on_delete, "match" AS match_value FROM pragma_foreign_key_list(?) ORDER BY id, seq」；
+    定 原外键：列 为 连接.查询（外键SQL，【名称】）.全部（）；
+    令 各外键：列 为 【】；
+    逐 外键值：典 于 原外键 则
+        追加（各外键，{「编号」：外键值【「id」】，「序号」：外键值【「seq」】，「目标表」：外键值【「target_table」】，「来源列」：外键值【「source_column」】，「目标列」：外键值【「target_column」】，「更新动作」：外键值【「on_update」】，「删除动作」：外键值【「on_delete」】，「匹配」：外键值【「match_value」】}）；
+    终
+    归 {「存在」：真，「模式」：表【「schema」】，「名称」：名称，「种类」：表【「type」】，「列数」：表【「ncol」】，「无行号」：（表【「wr」】 不等于 0），「严格」：（表【「strict」】 不等于 0），「SQL」：创建SQL，「列」：各列，「索引」：各索引，「外键」：各外键}；
+终
