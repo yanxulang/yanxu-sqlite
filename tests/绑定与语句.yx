@@ -4,17 +4,17 @@
 
 引「标准:文字」为 文字；
 
-测试.相等（言舟.绑定（「SELECT ? AS a, ? AS b」，【「子衿」，42】），「SELECT '子衿' AS a, 42.0 AS b」）；
+测试.相等（言舟.绑定（「SELECT ? AS a, ? AS b」，【「子衿」，42】），「SELECT '子衿' AS a, 42 AS b」）；
 
 测试.相等（言舟.绑定（「SELECT '?' AS literal, ? AS value」，【「甲'乙」】），「SELECT '?' AS literal, '甲''乙' AS value」）；
 
-测试.相等（言舟.绑定（「SELECT [?] AS bracket_name, ? AS value」，【7】），「SELECT [?] AS bracket_name, 7.0 AS value」）；
+测试.相等（言舟.绑定（「SELECT [?] AS bracket_name, ? AS value」，【7】），「SELECT [?] AS bracket_name, 7 AS value」）；
 
-测试.相等（言舟.绑定（「SELECT `a``?` AS escaped_name, ? AS value」，【8】），「SELECT `a``?` AS escaped_name, 8.0 AS value」）；
+测试.相等（言舟.绑定（「SELECT `a``?` AS escaped_name, ? AS value」，【8】），「SELECT `a``?` AS escaped_name, 8 AS value」）；
 
-测试.相等（言舟.绑定（「SELECT 1 -- ? stays in comment\n, ? AS value」，【9】），「SELECT 1 -- ? stays in comment\n, 9.0 AS value」）；
+测试.相等（言舟.绑定（「SELECT 1 -- ? stays in comment\n, ? AS value」，【9】），「SELECT 1 -- ? stays in comment\n, 9 AS value」）；
 
-测试.相等（言舟.绑定（「SELECT /* ? stays in block */ ? AS value」，【10】），「SELECT /* ? stays in block */ 10.0 AS value」）；
+测试.相等（言舟.绑定（「SELECT /* ? stays in block */ ? AS value」，【10】），「SELECT /* ? stays in block */ 10 AS value」）；
 
 测试.相等（言舟.SQL字面（空），「NULL」）；
 
@@ -24,7 +24,7 @@
 
 法 执行器（请求：典<文，任意>）：典<文，任意> 则
     追加（请求列，请求）；
-    若 （请求【「动作」】 等于 「查询」） 则
+    若 请求【「动作」】 等于 「查询」 则
         归 {「成功」：真，「列名」：【「值」】，「行」：【{「值」：请求【「参数」】【0】}】，「影响行数」：0}；
     终
     归 {「成功」：真，「行」：【】，「影响行数」：1，「末插入号」：7}；

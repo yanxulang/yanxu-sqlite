@@ -14,11 +14,11 @@
     若 文件.存在（路径） 则
         文件.删除（路径，假）；
     终
-    若 文件.存在（（路径 加 「-wal」）） 则
-        文件.删除（（路径 加 「-wal」），假）；
+    若 文件.存在（路径 加 「-wal」） 则
+        文件.删除（路径 加 「-wal」，假）；
     终
-    若 文件.存在（（路径 加 「-shm」）） 则
-        文件.删除（（路径 加 「-shm」），假）；
+    若 文件.存在（路径 加 「-shm」） 则
+        文件.删除（路径 加 「-shm」，假）；
     终
     归 空；
 终
@@ -59,11 +59,11 @@
 
 定 程序参数：列<文> 为 环境.参数（）；
 
-若 （长度（程序参数） 大于 0） 则
+若 长度（程序参数） 大于 0 则
     置 文件路径 为 程序参数【0】；
 终
 
-定 缺失文件路径：文 为 （文件路径 加 「.missing」）；
+定 缺失文件路径：文 为 文件路径 加 「.missing」；
 
 清理数据库文件（文件路径）；
 
@@ -101,7 +101,7 @@
 
 只读数据库.关闭（）；
 
-定 只读URI 为 言舟.打开只读URI（（（「file:」 加 文件路径） 加 「?mode=ro」））；
+定 只读URI 为 言舟.打开只读URI（「file:」 加 文件路径 加 「?mode=ro」）；
 
 测试.断言（只读URI.信息（）【「URI」】，「只读 URI 应报告 URI 模式」）；
 
@@ -111,7 +111,7 @@
 
 只读URI.关闭（）；
 
-定 推导只读URI 为 言舟.打开URI（（（「file:」 加 文件路径） 加 「?mode=ro」））；
+定 推导只读URI 为 言舟.打开URI（「file:」 加 文件路径 加 「?mode=ro」）；
 
 测试.断言（推导只读URI.信息（）【「只读」】，「mode=ro 应自动推导只读打开旗标」）；
 
@@ -154,7 +154,7 @@
 令 找到项目表：理 为 假；
 
 逐 表：典<文，任意> 于 表清单 则
-    若 （表【「名称」】 等于 「items」） 则
+    若 表【「名称」】 等于 「items」 则
         置 找到项目表 为 真；
     终
 终
@@ -217,33 +217,33 @@
 
 定 等级条件 为 数据库.言据路径（「native_value」，【「等级」】）.至少（3）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 等级条件.SQL），等级条件.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 等级条件.SQL，等级条件.参数（））.标量（），1）；
 
 定 标签条件 为 数据库.言据路径（「native_value」，【「标签」，0】）.等值（「数据库」）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 标签条件.SQL），标签条件.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 标签条件.SQL，标签条件.参数（））.标量（），1）；
 
 定 名称条件 为 数据库.言据路径（「native_value」，【「名称」】）.文字包含（「子衿」）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 名称条件.SQL），名称条件.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 名称条件.SQL，名称条件.参数（））.标量（），1）；
 
 定 空值条件 为 数据库.言据路径（「native_value」，【「可空」】）.等值（空）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 空值条件.SQL），空值条件.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 空值条件.SQL，空值条件.参数（））.标量（），1）；
 
 定 空值存在 为 数据库.言据路径（「native_value」，【「可空」】）.存在（）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 空值存在.SQL），空值存在.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 空值存在.SQL，空值存在.参数（））.标量（），1）；
 
 定 缺失路径 为 数据库.言据路径（「native_value」，【「不存在字段」】）.不存在（）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 缺失路径.SQL），缺失路径.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 缺失路径.SQL，缺失路径.参数（））.标量（），1）；
 
 定 危险路径条件 为 数据库.言据路径（「native_value」，【危险路径键】）.等值（「仍安全」）；
 
 测试.断言（非 包含（危险路径条件.SQL，危险路径键），「JSON 路径不得拼入 SQL」）；
 
-测试.相等（数据库.查询（（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 危险路径条件.SQL），危险路径条件.参数（））.标量（），1）；
+测试.相等（数据库.查询（「SELECT COUNT(*) AS count FROM documents WHERE 」 加 危险路径条件.SQL，危险路径条件.参数（））.标量（），1）；
 
 令 格式错误：文 为 「」；
 
@@ -253,7 +253,7 @@
     置 格式错误 为 所误.消息；
 终
 
-测试.断言（（格式错误 不等于 「」），「JSON 文本不得被误认作规范言据文本」）；
+测试.断言（格式错误 不等于 「」，「JSON 文本不得被误认作规范言据文本」）；
 
 令 JSON错误：文 为 「」；
 
@@ -425,7 +425,7 @@
     置 原子错误 为 所误.消息；
 终
 
-测试.断言（（原子错误 不等于 「」），「失败迁移必须传播错误」）；
+测试.断言（原子错误 不等于 「」，「失败迁移必须传播错误」）；
 
 测试.相等（长度（数据库.表结构（「migration_records」）【「列」】），1）；
 
