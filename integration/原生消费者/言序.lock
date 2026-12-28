@@ -4,7 +4,7 @@ target = "x86_64-unknown-linux-gnu"
 generator = "1.2.1"
 
 [root_dependencies]
-"言舟" = "言舟@1.1.0#e526f172db95-cd969b0bb4bb0dac"
+"言舟" = "言舟@1.1.0#e526f172db95-7cdb892c4b4dd56c"
 
 [root_dev_dependencies]
 
@@ -77,11 +77,11 @@ minimum_yanxu = ">=1.1.6"
 "默认" = "src/言时.yx"
 
 [[package]]
-id = "言舟@1.1.0#e526f172db95-cd969b0bb4bb0dac"
+id = "言舟@1.1.0#e526f172db95-7cdb892c4b4dd56c"
 name = "言舟"
 version = "1.1.0"
 source = "path:../.."
-checksum = "cd969b0bb4bb0dac23877b93ade71710103babaa018c75aedf6bf6b12a2fc8d5"
+checksum = "7cdb892c4b4dd56cc5792e67d8c18417aaa95d48f1952e8cd8abe63d4ef14958"
 entry = "src/言舟.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.2.1"
